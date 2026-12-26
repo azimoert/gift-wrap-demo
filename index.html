@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Бумага и лента — учебная витрина упаковки подарков</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="#home">Бумага и лента</a><nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#estimate">Расчёт</a></nav></header>
+<main id="home">
+<section class="hero wrap" aria-labelledby="title">
+<div><p class="eyebrow">Учебный прототип · создан с Codex</p><h1 id="title">Упаковка для подарка</h1><p class="lead">От коробочки с украшением до большой коробки. Посмотрите, как может выглядеть подарок, и рассчитайте стоимость оформления.</p><a class="button" href="#estimate">Рассчитать стоимость</a></div>
+<figure><img src="gifts.webp" alt="Три подарка в оливковой, терракотовой и светлой бумаге с лентами" width="1536" height="1024"><figcaption>Эскиз ИИ по мотивам материалов из <a href="https://wrapme.ru/shop">каталога Wrap Me</a></figcaption></figure>
+</section>
+<section class="wrap section" id="examples" aria-labelledby="examples-title">
+<h2 id="examples-title">Три подарка, три примера</h2>
+<p class="intro">Примеры основаны на <a href="https://wrapme.ru/upakovka-podarkov-osnova">Base Wrap</a>. В стоимость входят один вид бумаги, обычная лента и работа мастера.</p>
+<div class="cards">
+<article><div class="sample small"></div><div class="card-copy"><h3>Украшение в коробочке</h3><span>550 ₽</span><p>Зелёная бумага и светлая лента</p></div></article>
+<article><div class="sample book"></div><div class="card-copy"><h3>Книга</h3><span>900 ₽</span><p>Коричневая бумага и кремовая лента</p></div></article>
+<article><div class="sample large"></div><div class="card-copy"><h3>Обувная коробка</h3><span>1 400 ₽</span><p>Светлая бумага и бордовая лента</p></div></article>
+</div>
+</section>
+<section class="estimate" id="estimate" aria-labelledby="estimate-title"><div class="wrap estimate-grid">
+<div><h2 id="estimate-title">Сколько стоит упаковка?</h2><p>Выберите пример и добавьте открытку при желании. Для подарка другого размера примерная цена может отличаться.</p></div>
+<form id="quote">
+<label for="gift">Что упаковываем?</label>
+<select id="gift" name="gift" required>
+<option value="">Выберите подарок</option>
+<option value="550">Украшение в коробочке</option>
+<option value="900">Книга</option>
+<option value="1400">Обувная коробка</option>
+</select>
+<label class="checkbox"><input type="checkbox" name="card" value="150"> Добавить мини-открытку за 150 ₽</label>
+<button class="button" type="submit">Показать расчёт</button>
+<p class="note">Демо-форма работает в браузере без отправки данных.</p>
+<output id="result" for="gift" aria-live="polite"></output>
+</form>
+</div></section>
+<section class="wrap section FAQ" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Перед визитом к мастеру</h2>
+<details><summary>Что делать, если подарок нужен сегодня?</summary><p>Сообщите мастеру, когда вручаете подарок. Спросите, есть ли очередь и успеют ли упаковать к нужному времени.</p></details>
+<details><summary>Можно ли заранее узнать итоговую цену?</summary><p>Для индивидуального расчёта мастеру пригодятся фото, длина, ширина и высота подарка. Уточните, входят ли в сумму выбранная лента, декор и открытка.</p></details>
+<details><summary>Можно ли купить материалы и упаковать дома?</summary><p>Да. Уточните, хватит ли листа на ваш подарок и сколько ленты понадобится. В примере лист бумаги и метр обычной ленты стоят 500 ₽.</p></details>
+</section>
+</main>
+<footer class="wrap footer">Учебный макет. Цены приведены для демонстрации расчёта.</footer>
+</body></html>
+
