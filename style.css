@@ -50,3 +50,4 @@ details p { max-width: 68ch; margin-bottom: 0; }
   .sample { aspect-ratio: 1.9; }
 }
 .card-copy p { margin: 0; width: 100%; color: #605447; font-size: .9rem; }
+.guide { padding-bottom: 12px; } .guide p, .guide ol { max-width: 70ch; } .guide li + li { margin-top: .5rem; }
