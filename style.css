@@ -51,3 +51,11 @@ details p { max-width: 68ch; margin-bottom: 0; }
 }
 .card-copy p { margin: 0; width: 100%; color: #605447; font-size: .9rem; }
 .guide { padding-bottom: 12px; } .guide p, .guide ol { max-width: 70ch; } .guide li + li { margin-top: .5rem; }
+.calculator { padding-block: clamp(40px, 7vw, 82px); }
+.calculator form { border: 1px solid var(--line); }
+.calculator-link { display: block; margin-top: .75rem; text-underline-offset: .2em; }
+fieldset { border: 0; padding: 0; margin: 0 0 .75rem; }
+legend { font-weight: 650; padding: 0; margin-bottom: .35rem; }
+.dimensions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+.dimensions label { font-weight: normal; }
+.dimensions input { display: block; width: 100%; height: auto; min-height: 46px; padding: 8px; border: 1px solid #8c7c70; border-radius: 4px; background: white; color: var(--ink); font: inherit; }

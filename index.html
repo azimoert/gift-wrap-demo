@@ -9,7 +9,7 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<header class="wrap top"><a class="brand" href="#home">Бумага и лента</a><nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#estimate">Расчёт</a></nav></header>
+<header class="wrap top"><a class="brand" href="#home">Бумага и лента</a><nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#calculator">Калькулятор</a></nav></header>
 <main id="home">
 <section class="hero wrap" aria-labelledby="title">
 <div><p class="eyebrow">Учебный прототип · создан с Codex</p><h1 id="title">Упаковка для подарка</h1><p class="lead">Узнайте, сколько может стоить упаковка до визита к мастеру. Сравните три примера и посчитайте стоимость с открыткой.</p><a class="button" href="#estimate">Рассчитать стоимость</a></div>
@@ -38,8 +38,37 @@
 <button class="button" type="submit">Показать расчёт</button>
 <p class="note">Демо-форма работает в браузере без отправки данных.</p>
 <output id="result" for="gift" aria-live="polite"></output>
-</form>
+<a class="calculator-link" href="#calculator">Ввести размеры своего подарка</a></form>
 </div></section>
+<section class="wrap section calculator" id="calculator" aria-labelledby="calculator-title">
+<div class="estimate-grid">
+<div>
+<h2 id="calculator-title">Калькулятор по размерам</h2>
+<p>Измерьте прямоугольную коробку. Калькулятор оценит расход бумаги и подберёт тариф.</p>
+<details><summary>Как считается цена?</summary><p>Для оценки берём рулон шириной 70 см и запас 3 см для нахлёста. Проверяем два направления обёртки. Метраж округляем вверх до сантиметра. На границе тарифов показываем следующий размер. Мастер уточнит расход по форме коробки и выбранной бумаге.</p></details>
+</div>
+<form id="custom-quote">
+<fieldset>
+<legend>Размеры коробки, см</legend>
+<div class="dimensions">
+<label>Длина<input name="length" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+<label>Ширина<input name="width" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+<label>Высота<input name="height" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" required></label>
+</div>
+</fieldset>
+<label for="wrap-type">Оформление</label>
+<select id="wrap-type" name="type">
+<option value="base">Base Wrap · одна бумага и лента</option>
+<option value="double">Double Wrap · две бумаги и лента</option>
+<option value="handmade">Hand Made · ручной декор</option>
+</select>
+<label class="checkbox"><input type="checkbox" name="card" value="150"> Добавить мини-открытку за 150 ₽</label>
+<button class="button" type="submit">Рассчитать по размерам</button>
+<p class="note">Ориентир за один подарок. Расчёт выполняется в браузере.</p>
+<output id="custom-result" aria-live="polite"></output>
+</form>
+</div>
+</section>
 <section class="wrap section guide" aria-labelledby="guide-title"><h2 id="guide-title">Что подготовить для точного расчёта</h2><ol><li>Сфотографируйте подарок или коробку со всех важных сторон.</li><li>Измерьте длину, ширину и высоту. Если подарок без коробки, уточните, понадобится ли она.</li><li>Сообщите, когда вручаете подарок. Спросите, сколько времени займёт оформление и есть ли нужная бумага, лента и открытка.</li></ol><p>Например, для книги из витрины базовая упаковка стоит 900 ₽, а мини-открытка добавляет 150 ₽. Попросите мастера назвать общую сумму с выбранными дополнениями.</p></section><section class="wrap section FAQ" id="faq" aria-labelledby="faq-title"><h2 id="faq-title">Перед визитом к мастеру</h2>
 <details><summary>Что делать, если подарок нужен сегодня?</summary><p>Сообщите мастеру, когда вручаете подарок. Спросите, есть ли очередь и успеют ли упаковать к нужному времени.</p></details>
 <details><summary>Можно ли заранее узнать итоговую цену?</summary><p>Для индивидуального расчёта мастеру пригодятся фото, длина, ширина и высота подарка. Уточните, входят ли в сумму выбранная лента, декор и открытка.</p></details>
@@ -48,5 +77,6 @@
 </main>
 <footer class="wrap footer">Учебный макет по материалам <a href="https://wrapme.ru/">Wrap Me</a>. Цены приведены для демонстрации расчёта.</footer>
 </body></html>
+
 
 
