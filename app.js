@@ -17,6 +17,8 @@ form.addEventListener('change', () => { result.textContent = ''; });
 
 const customForm = document.querySelector('#custom-quote');
 const customResult = document.querySelector('#custom-result');
+const dimensionWarning = document.querySelector('#dimension-warning');
+const dimensionFields = ['length', 'width', 'height'].map((name) => customForm.elements.namedItem(name));
 const meters = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 const tariffs = [
   { size: 'XS', below: 25, base: 550, double: 650, handmade: 750 },
@@ -60,4 +62,12 @@ function showCustomEstimate(event) {
 }
 
 customForm.addEventListener('submit', showCustomEstimate);
-customForm.addEventListener('input', () => { customResult.textContent = ''; });
+customForm.addEventListener('input', () => {
+  customResult.textContent = '';
+  const [length, width, height] = dimensionFields.map((field) => Math.round(field.valueAsNumber * 10));
+  const tooLarge = dimensionFields.some((field) => field.validity.rangeOverflow);
+  const needsSeam = Math.min(length, width) + height > 700;
+  dimensionWarning.textContent = tooLarge || needsSeam
+    ? 'Эта коробка выходит за пределы расчёта. Для неё попросите мастера оценить упаковку по размерам.'
+    : '';
+});

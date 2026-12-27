@@ -64,3 +64,10 @@ legend { font-weight: 650; padding: 0; margin-bottom: .35rem; }
 .location-links { display: flex; gap: .75rem 1rem; flex-wrap: wrap; margin-top: auto; padding-top: .9rem; }
 .location-links a { text-underline-offset: .2em; }
 nav { flex-wrap: wrap; }
+.ribbon-label { display: inline-flex; align-items: center; gap: .65rem; }
+.ribbon-label::before { content: ""; flex: 0 0 36px; width: 36px; height: 7px; background: #37614d; clip-path: polygon(0 0, 100% 0, 87% 50%, 100% 100%, 0 100%); }
+.hero figure { position: relative; }
+.hero figure::before { content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 24%; background: #37614d; }
+#dimension-hint { margin: 0 0 .75rem; }
+.dimension-warning { margin: .25rem 0 0; color: #85422c; font-size: .875rem; }
+.dimension-warning:empty { display: none; }
