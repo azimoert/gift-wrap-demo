@@ -114,3 +114,4 @@ section[id] { scroll-margin-top: 104px; }
     @keyframes gift-drift { from { translate: 0 -12px; } to { translate: 0 94px; } }
   }
 }
+#atrium { scroll-margin-top: 118px; }
