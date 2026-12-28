@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Бумага и лента — учебная витрина упаковки подарков</title>
-<link rel="stylesheet" href="style.css?v=feedback34">
-<script src="app.js?v=feedback1" defer></script>
+<link rel="stylesheet" href="style.css?v=ribbons">
+<script src="app.js?v=tariffs" defer></script>
 </head>
 <body>
 <header class="wrap top"><a class="brand" href="#home">Бумага и лента</a><nav aria-label="Разделы"><a href="#examples">Примеры</a><a href="#calculator">Калькулятор</a><a href="#stores">Магазины</a></nav></header>
 <main id="home">
+<div class="side-gifts" aria-hidden="true"><div class="side-gift gift-left"><i></i></div><div class="side-gift gift-right"><i></i></div></div>
 <section class="hero wrap" aria-labelledby="title">
-<div><p class="eyebrow ribbon-label">Учебный прототип · создан с Codex</p><h1 id="title">Упаковка для подарка</h1><p class="lead">Узнайте, сколько может стоить упаковка до визита к мастеру. Сравните три примера и посчитайте стоимость с открыткой.</p><a class="button" href="#calculator">Рассчитать стоимость</a></div>
+<div><p class="eyebrow ribbon-label">Учебный прототип · создан с Codex</p><h1 id="title">Упаковка для подарка</h1><p class="lead">Узнайте, сколько может стоить упаковка до визита к мастеру. Сравните три примера и посчитайте стоимость с открыткой.</p><a class="button" href="#calculator">Рассчитать по размерам</a> <a class="hero-example" href="#estimate">Посчитать на примере</a></div>
 <figure><img src="https://cdn-st3.vigbo.com/u3241/1746/blog/3394642/1747735/22297741/1000-59cca6e86871ed8ef15d7c80431d133e.jpg" alt="Подарочные коробки в цветочной бумаге с зелёными и белыми лентами" width="1000" height="1250" fetchpriority="high"><figcaption>Фото из <a href="https://wrapme.ru/upakovka-podarkov-osnova">галереи Wrap Me</a></figcaption></figure>
 </section>
 <section class="wrap section" id="examples" aria-labelledby="examples-title">
@@ -24,8 +25,19 @@
 <article><img class="sample" src="https://cdn-st3.vigbo.com/u3241/1746/blog/3394642/1747735/22297741/500-90bb370285d68aacae5b9e11071c7be8.jpg" alt="Коробка в бумаге со звёздами и светлой лентой" width="500" height="625"><div class="card-copy"><h3>Обувная коробка</h3><span>1 400 ₽</span></div></article>
 </div>
 </section>
+<div class="ribbon-divider wrap" aria-hidden="true"></div>
+
+<section class="wrap section" aria-labelledby="gallery-title">
+<h2 id="gallery-title">Готовые работы Wrap Me</h2>
+<div class="work-gallery cards">
+<figure><img src="https://cdn-st3.vigbo.com/u3241/1746/blog/3394642/1747735/22297813/500-26c10d724197f448508b1161046a2879.jpg" alt="Голубая бумага с сургучной печатью" loading="lazy" width="500" height="500"><figcaption>Сургучная печать</figcaption></figure>
+<figure><img src="https://cdn-st3.vigbo.com/u3241/1746/blog/3394642/1747735/22297825/500-1e25f634ff4bcba9fd6d98485de0d122.jpg" alt="Светлая упаковка с декоративными деталями" loading="lazy" width="500" height="625"><figcaption>Светлая упаковка с декором</figcaption></figure>
+<figure><img src="https://cdn-st3.vigbo.com/u3241/1746/blog/3394642/1747735/22297825/500-5959518865b4979ac2111d0cb811bb09.jpg" alt="Подарки в крафтовой и белой бумаге с бечёвкой" loading="lazy" width="500" height="625"><figcaption>Крафт и бечёвка</figcaption></figure>
+<p class="note"><a href="https://wrapme.ru/upakovka-podarkov-osnova">Больше работ в галерее Wrap Me</a></p>
+</div></section>
+<div class="ribbon-divider wrap" aria-hidden="true"></div>
 <section class="estimate" id="estimate" aria-labelledby="estimate-title"><div class="wrap estimate-grid">
-<div><h2 id="estimate-title">Расчёт на готовом примере</h2><p>Выберите пример и добавьте открытку при желании. Для подарка другого размера примерная цена может отличаться.</p></div>
+<div><h2 id="estimate-title">Расчёт по примеру</h2><p>Выберите пример и добавьте открытку при желании. Для подарка другого размера примерная цена может отличаться.</p></div>
 <form id="quote">
 <label for="gift">Что упаковываем?</label>
 <select id="gift" name="gift" required>
@@ -38,14 +50,15 @@
 <button class="button" type="submit">Показать расчёт</button>
 <p class="note">Демо-форма работает в браузере без отправки данных.</p>
 <output id="result" for="gift" aria-live="polite"></output>
-<a class="calculator-link" href="#calculator">Ввести размеры своего подарка</a></form>
+<a class="calculator-link" href="#calculator">Другой режим: расчёт по размерам</a></form>
 </div></section>
 <section class="wrap section calculator" id="calculator" aria-labelledby="calculator-title">
 <div class="estimate-grid">
 <div>
 <h2 id="calculator-title">Калькулятор по размерам</h2>
-<p>Измерьте прямоугольную коробку. Калькулятор оценит расход бумаги и подберёт тариф.</p><p class="quick-links"><a href="#stores">Магазины и телефон</a><a href="#guide">Памятка перед визитом</a></p>
+<p>Измерьте прямоугольную коробку. Калькулятор оценит расход бумаги и подберёт тариф.</p><p class="quick-links"><a href="#estimate">Расчёт по примеру</a><a href="#stores">Магазины и телефон</a><a href="#guide">Памятка перед визитом</a></p>
 <details><summary>Как считается цена?</summary><p>Для оценки берём рулон шириной 70 см и запас 3 см для нахлёста. Проверяем два направления обёртки. Метраж округляем вверх до сантиметра. На границе тарифов показываем следующий размер. Мастер уточнит расход по форме коробки и выбранной бумаге.</p></details>
+<details><summary>Размеры и цены по тарифам</summary><p>Буква обозначает диапазон расхода бумаги. Например, S — от 0,25 до 0,50 м, верхнее значение относится к следующему размеру.</p><div class="tariff-scroll"><table class="tariff-table"><caption>Ориентиры за один подарок, ₽</caption><thead><tr><th scope="col">Размер</th><th scope="col">Бумага, м</th><th scope="col">Base</th><th scope="col">Double</th><th scope="col">Hand Made</th></tr></thead><tbody id="tariff-rows"></tbody></table></div></details>
 </div>
 <form id="custom-quote">
 <fieldset>
@@ -70,7 +83,10 @@
 </form>
 </div>
 </section>
-<section class="wrap section guide" id="guide" aria-labelledby="guide-title"><h2 id="guide-title">Что подготовить для точного расчёта</h2><ol><li>Сфотографируйте подарок или коробку со всех важных сторон.</li><li>Измерьте длину, ширину и высоту. Если подарок без коробки, уточните, понадобится ли она.</li><li>Сообщите, когда вручаете подарок. Спросите, сколько времени займёт оформление и есть ли нужная бумага, лента и открытка.</li></ol><p>Например, для книги из витрины базовая упаковка стоит 900 ₽, а мини-открытка добавляет 150 ₽. Попросите мастера назвать общую сумму с выбранными дополнениями.</p></section><section class="wrap section" id="stores" aria-labelledby="stores-title">
+<div class="ribbon-divider wrap" aria-hidden="true"></div>
+<section class="wrap section guide" id="guide" aria-labelledby="guide-title"><h2 id="guide-title">Что подготовить для точного расчёта</h2><ol><li>Сфотографируйте подарок или коробку со всех важных сторон.</li><li>Измерьте длину, ширину и высоту. Если подарок без коробки, уточните, понадобится ли она.</li><li>Сообщите, когда вручаете подарок. Спросите, сколько времени займёт оформление и есть ли нужная бумага, лента и открытка.</li></ol><p>Например, для книги из витрины базовая упаковка стоит 900 ₽, а мини-открытка добавляет 150 ₽. Попросите мастера назвать общую сумму с выбранными дополнениями.</p></section>
+<div class="ribbon-divider wrap" aria-hidden="true"></div>
+<section class="wrap section" id="stores" aria-labelledby="stores-title">
 <h2 id="stores-title">Где упаковать подарок</h2>
 <p>Три магазина Wrap Me в Москве. Выберите удобный адрес. Карта показывает здание, а ориентиры ниже помогут найти точку внутри.</p>
 <p class="intro"><strong>Подарок нужен сегодня?</strong> Перед поездкой уточните, есть ли очередь, к какому времени подарок будет готов и есть ли выбранная бумага.</p>

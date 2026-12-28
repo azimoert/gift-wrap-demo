@@ -33,6 +33,25 @@ const tariffs = [
   { size: '6XL', below: Infinity, base: 13200, double: 14100, handmade: 15000 },
 ];
 
+function paperRange(tier, index) {
+  const lower = meters.format((tariffs[index - 1]?.below ?? 0) / 100);
+  return Number.isFinite(tier.below)
+    ? lower + '–' + meters.format(tier.below / 100)
+    : 'от ' + lower;
+}
+
+const tariffRows = document.querySelector('#tariff-rows');
+tariffRows.replaceChildren(...tariffs.map((tier, index) => {
+  const row = document.createElement('tr');
+  const label = document.createElement('th');
+  label.scope = 'row';
+  label.textContent = tier.size;
+  row.append(label);
+  [paperRange(tier, index), price.format(tier.base), price.format(tier.double), price.format(tier.handmade)]
+    .forEach((value) => { row.insertCell().textContent = value; });
+  return row;
+}));
+
 function estimatePaper(length, width, height) {
   // Inputs are converted to millimeters so rounding at tariff boundaries is exact.
   const rollWidth = 700;
@@ -58,7 +77,7 @@ function showCustomEstimate(event) {
   const wrapping = tariff[options.get('type')];
   const card = Number(options.get('card'));
   const extra = card ? ' + мини-открытка ' + price.format(card) + ' ₽' : '';
-  customResult.textContent = 'Примерно ' + meters.format(paper / 100) + ' м бумаги, размер ' + tariff.size + '. Упаковка ' + price.format(wrapping) + ' ₽' + extra + '. Итого около ' + price.format(wrapping + card) + ' ₽.';
+  customResult.textContent = 'Примерно ' + meters.format(paper / 100) + ' м бумаги, размер ' + tariff.size + ' (' + paperRange(tariff, tariffs.indexOf(tariff)) + ' м). Упаковка ' + price.format(wrapping) + ' ₽' + extra + '. Итого около ' + price.format(wrapping + card) + ' ₽.';
 }
 
 customForm.addEventListener('submit', showCustomEstimate);

@@ -83,3 +83,34 @@ section[id] { scroll-margin-top: 104px; }
   .top { gap: 0; padding-block: 8px; }
   section[id] { scroll-margin-top: 118px; }
 }
+.hero-example { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: .65rem; text-underline-offset: .2em; }
+.ribbon-divider { height: 16px; display: flex; align-items: center; gap: .5rem; }
+.ribbon-divider::before, .ribbon-divider::after { content: ""; height: 3px; background: #37614d; }
+.ribbon-divider::before { width: 52px; clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%); }
+.ribbon-divider::after { flex: 1; height: 1px; opacity: .3; }
+.work-gallery { margin-top: 1.5rem; }
+.work-gallery img { aspect-ratio: 1.2; object-position: center; }
+.work-gallery > p { grid-column: 1 / -1; margin: 0; }
+.tariff-scroll { max-width: 100%; overflow-x: auto; margin-block: 1rem; }
+.tariff-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tariff-table caption { text-align: left; padding-bottom: .5rem; }
+.tariff-table th, .tariff-table td { border-bottom: 1px solid var(--line); padding: .45rem .4rem; text-align: left; }
+.estimate-grid > * { min-width: 0; }
+.side-gifts { display: none; }
+@media (min-width: 1280px) and (hover: hover), (min-width: 1350px) {
+  .side-gifts { display: block; position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+  .side-gift { position: absolute; top: 28rem; width: clamp(58px, 5vw, 88px); aspect-ratio: 1; border-radius: 4px; background: linear-gradient(110deg, #dce7dc, #b6cbbb); opacity: .75; rotate: -13deg; }
+  .gift-left { right: calc(50% + 565px); }
+  .gift-right { left: calc(50% + 565px); top: 43rem; rotate: 14deg; background: linear-gradient(110deg, #eee0d5, #ddc4b2); }
+  .side-gift::before, .side-gift::after, .side-gift i { content: ""; position: absolute; background: #37614d; }
+  .side-gift::before { inset: 0 43%; }
+  .side-gift::after { inset: 43% 0; }
+  .side-gift i { inset: -14% 34% auto; height: 22%; border-radius: 60% 60% 25% 25%; }
+}
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .side-gift { animation: gift-drift linear both; animation-timeline: scroll(root block); }
+    .gift-right { animation-direction: reverse; }
+    @keyframes gift-drift { from { translate: 0 -12px; } to { translate: 0 94px; } }
+  }
+}
