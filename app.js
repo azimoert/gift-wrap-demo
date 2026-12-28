@@ -93,8 +93,7 @@ customForm.addEventListener('input', () => {
 
 const movingGifts = window.matchMedia('((min-width: 1280px) and (hover: hover)) or (min-width: 1350px)');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const leftGift = document.querySelector('.gift-left');
-const rightGift = document.querySelector('.gift-right');
+const gifts = document.querySelectorAll('.side-gift');
 let giftFrame = 0;
 
 function updateGiftOffsets() {
@@ -102,8 +101,11 @@ function updateGiftOffsets() {
   const offset = movingGifts.matches && !reduceMotion.matches
     ? Math.sin(window.scrollY / 480) * Math.min(115, window.innerHeight * 0.13)
     : 0;
-  leftGift.style.setProperty('--gift-offset', offset + 'px');
-  rightGift.style.setProperty('--gift-offset', -offset * 0.8 + 'px');
+  gifts.forEach((gift, index) => {
+    const speed = [1, 0.65, 0.85][index % 3];
+    const direction = gift.classList.contains('gift-left') ? 1 : -1;
+    gift.style.setProperty('--gift-offset', offset * speed * direction + 'px');
+  });
 }
 
 function scheduleGiftUpdate() {
