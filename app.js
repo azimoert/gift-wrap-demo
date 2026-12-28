@@ -90,3 +90,28 @@ customForm.addEventListener('input', () => {
     ? 'Эта коробка выходит за пределы расчёта. Для неё попросите мастера оценить упаковку по размерам.'
     : '';
 });
+
+const movingGifts = window.matchMedia('((min-width: 1280px) and (hover: hover)) or (min-width: 1350px)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const leftGift = document.querySelector('.gift-left');
+const rightGift = document.querySelector('.gift-right');
+let giftFrame = 0;
+
+function updateGiftOffsets() {
+  giftFrame = 0;
+  const offset = movingGifts.matches && !reduceMotion.matches
+    ? Math.sin(window.scrollY / 480) * Math.min(115, window.innerHeight * 0.13)
+    : 0;
+  leftGift.style.setProperty('--gift-offset', offset + 'px');
+  rightGift.style.setProperty('--gift-offset', -offset * 0.8 + 'px');
+}
+
+function scheduleGiftUpdate() {
+  if (!giftFrame) giftFrame = window.requestAnimationFrame(updateGiftOffsets);
+}
+
+window.addEventListener('scroll', scheduleGiftUpdate, { passive: true });
+window.addEventListener('resize', scheduleGiftUpdate);
+movingGifts.addEventListener('change', scheduleGiftUpdate);
+reduceMotion.addEventListener('change', scheduleGiftUpdate);
+updateGiftOffsets();

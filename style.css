@@ -98,20 +98,24 @@ section[id] { scroll-margin-top: 104px; }
 .estimate-grid > * { min-width: 0; }
 .side-gifts { display: none; }
 @media (min-width: 1280px) and (hover: hover), (min-width: 1350px) {
-  .side-gifts { display: block; position: absolute; inset: 0; overflow: clip; pointer-events: none; }
-  .side-gift { position: absolute; top: 28rem; width: clamp(58px, 5vw, 88px); aspect-ratio: 1; border-radius: 4px; background: linear-gradient(110deg, #dce7dc, #b6cbbb); opacity: .75; rotate: -13deg; }
+  .side-gifts { display: block; position: fixed; inset: 0; overflow: clip; pointer-events: none; }
+  .side-gift { position: absolute; top: 32vh; width: clamp(58px, 5vw, 88px); aspect-ratio: 1; border-radius: 4px; background: linear-gradient(110deg, #dce7dc, #b6cbbb); opacity: .75; rotate: -13deg; }
   .gift-left { right: calc(50% + 565px); }
-  .gift-right { left: calc(50% + 565px); top: 43rem; rotate: 14deg; background: linear-gradient(110deg, #eee0d5, #ddc4b2); }
+  .gift-right { left: calc(50% + 565px); top: 61vh; rotate: 14deg; background: linear-gradient(110deg, #eee0d5, #ddc4b2); }
   .side-gift::before, .side-gift::after, .side-gift i { content: ""; position: absolute; background: #37614d; }
   .side-gift::before { inset: 0 43%; }
   .side-gift::after { inset: 43% 0; }
   .side-gift i { inset: -14% 34% auto; height: 22%; border-radius: 60% 60% 25% 25%; }
 }
-@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .side-gift { animation: gift-drift linear both; animation-timeline: scroll(root block); }
-    .gift-right { animation-direction: reverse; }
-    @keyframes gift-drift { from { translate: 0 -12px; } to { translate: 0 94px; } }
-  }
-}
 #atrium { scroll-margin-top: 118px; }
+
+.ribbon-heading::before {
+  content: "";
+  display: block;
+  width: 76px;
+  height: 12px;
+  margin-bottom: .6rem;
+  background: linear-gradient(90deg, #37614d, #568065);
+  clip-path: polygon(0 0, 100% 0, 89% 50%, 100% 100%, 0 100%, 9% 50%);
+}
+.side-gift { translate: 0 var(--gift-offset, 0px); }
