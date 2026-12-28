@@ -98,13 +98,16 @@ let giftFrame = 0;
 
 function updateGiftOffsets() {
   giftFrame = 0;
-  const offset = movingGifts.matches && !reduceMotion.matches
-    ? Math.sin(window.scrollY / 480) * Math.min(115, window.innerHeight * 0.13)
-    : 0;
+  const animate = movingGifts.matches && !reduceMotion.matches;
+  // Wrap outside the viewport so the gifts never jump across visible content.
+  const buffer = 100;
+  const travel = window.innerHeight + 2 * buffer;
   gifts.forEach((gift, index) => {
-    const speed = [1, 0.65, 0.85][index % 3];
-    const direction = gift.classList.contains('gift-left') ? 1 : -1;
-    gift.style.setProperty('--gift-offset', offset * speed * direction + 'px');
+    const speed = [1.32, 1.48, 1.62, 1.42, 1.58, 1.26][index];
+    const start = gift.offsetTop;
+    const position = start + buffer - window.scrollY * speed;
+    const wrapped = ((position % travel) + travel) % travel - buffer;
+    gift.style.setProperty('--gift-offset', (animate ? wrapped - start : 0) + 'px');
   });
 }
 
